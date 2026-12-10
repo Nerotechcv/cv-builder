@@ -361,7 +361,8 @@ textarea{min-height:70px;resize:vertical}
   html.mp .print-stage .cv{position:absolute!important;left:50%!important;top:0!important;margin-left:-397px!important;transform:scale(.86)!important;transform-origin:top center!important;zoom:1!important}
 }
 @media print{
-  .print-stage .cv::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border:2px solid rgba(128,128,128,.5);border-radius:4px;box-sizing:border-box;pointer-events:none;z-index:99999}
+  .cvframe{position:absolute;left:0;top:0;right:0;bottom:0;border:3px solid rgba(110,110,110,.6);border-radius:4px;box-sizing:border-box;pointer-events:none;z-index:99999}
+  #doPrintBtn{display:inline-block}
 }
 .btn.on{background:var(--pr);color:#fff}
 #langBox{margin-top:14px;padding:12px;border:1px solid var(--bd);border-radius:12px}
@@ -372,7 +373,8 @@ textarea{min-height:70px;resize:vertical}
 #pdfOv{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.85);overflow:auto;text-align:center;padding:10px;color:#fff;font:600 14px/1.6 Cairo,sans-serif}
 #pdfOv img{width:100%;max-width:640px;background:#fff;margin-top:8px}
 #pdfOv button{background:#fff;color:#111;border:0;border-radius:8px;padding:8px 16px;margin:4px;font:700 14px Cairo,sans-serif}
-</style></head><body><div id="iab"><span id="iabT"></span><br><button type="button" id="iabCopy"></button><a id="iabAnd" style="display:none"></a></div>
+@media (pointer:coarse){#doPrintBtn{display:none!important}}
+.cvframe{position:absolute;left:0;top:0;right:0;bottom:0;border:3px solid rgba(110,110,110,.6);border-radius:4px;box-sizing:border-box;pointer-events:none;z-index:99999}</style></head><body><div id="iab"><span id="iabT"></span><br><button type="button" id="iabCopy"></button><a id="iabAnd" style="display:none"></a></div>
 <div id="pdfOv"><div id="pdfOvT"></div><button type="button" id="pdfOvX"></button><button type="button" id="pdfOvD"></button><br><img id="pdfOvImg" alt="CV"></div>
 <div class="app">
 <section class="panel">
@@ -935,6 +937,7 @@ function doPrint(){
 function openStageForCard(card){
   const cv=card.querySelector('.cv');
   $('stageBox').innerHTML=cv.outerHTML;
+  {const fr=document.createElement('div');fr.className='cvframe';$('stageBox').firstElementChild.appendChild(fr)}
   layoutStageBox();
   $('printStage').classList.add('open');
   $('printStage').setAttribute('aria-hidden','false');
